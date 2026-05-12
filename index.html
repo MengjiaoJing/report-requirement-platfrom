@@ -5,422 +5,298 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>经营报表需求提交平台</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-      font-size: 14px;
-      line-height: 1.5;
-      color: #1f1f1f;
-      background-color: #f5f7fa;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
+      font-size: 14px; line-height: 1.5; color: #1f1f1f; background-color: #f5f7fa;
+      min-height: 100vh; padding: 20px;
     }
-
-    .form-container {
-      width: 100%;
-      max-width: 720px;
-    }
-
+    .app-container { max-width: 720px; margin: 0 auto; }
     .form-card {
-      background-color: #ffffff;
-      border-radius: 8px;
-      padding: 24px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      background: #fff; border-radius: 8px; padding: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 20px;
     }
-
-    .form-title-section {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    .main-title {
-      font-size: 24px;
-      font-weight: 600;
-      color: #1f1f1f;
-      margin-bottom: 8px;
-    }
-
-    .subtitle {
-      font-size: 14px;
-      color: #666666;
-    }
-
-    .requirement-form {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .form-item {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .form-label {
-      font-size: 14px;
-      font-weight: 500;
-      color: #1f1f1f;
-    }
-
-    .required {
-      color: #ff4d4f;
-    }
-
+    .form-title-section { text-align: center; margin-bottom: 24px; }
+    .main-title { font-size: 24px; font-weight: 600; color: #1f1f1f; margin-bottom: 8px; }
+    .subtitle { font-size: 14px; color: #666; }
+    .requirement-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-item { display: flex; flex-direction: column; gap: 8px; }
+    .form-label { font-size: 14px; font-weight: 500; color: #1f1f1f; }
+    .required { color: #ff4d4f; }
     .form-input {
-      width: 100%;
-      height: 36px;
-      padding: 0 12px;
-      border: 1px solid #d9d9d9;
-      border-radius: 4px;
-      font-size: 14px;
-      transition: border-color 0.2s;
+      width: 100%; height: 36px; padding: 0 12px; border: 1px solid #d9d9d9;
+      border-radius: 4px; font-size: 14px; transition: border-color 0.2s;
     }
-
-    .form-input:focus {
-      outline: none;
-      border-color: #1677ff;
-    }
-
+    .form-input:focus { outline: none; border-color: #1677ff; }
+    .form-input::placeholder { color: #999; }
     .form-textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #d9d9d9;
-      border-radius: 4px;
-      font-size: 14px;
-      resize: vertical;
-      transition: border-color 0.2s;
-      min-height: 100px;
+      width: 100%; padding: 10px 12px; border: 1px solid #d9d9d9;
+      border-radius: 4px; font-size: 14px; resize: vertical;
+      transition: border-color 0.2s; min-height: 100px;
     }
-
-    .form-textarea:focus {
-      outline: none;
-      border-color: #1677ff;
-    }
-
-    .radio-group {
-      display: flex;
-      gap: 24px;
-    }
-
-    .radio-label {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      font-size: 14px;
-      color: #1f1f1f;
-    }
-
-    .radio-label input[type="radio"] {
-      width: 16px;
-      height: 16px;
-      cursor: pointer;
-    }
-
-    .form-actions {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      margin-top: 16px;
-    }
-
+    .form-textarea:focus { outline: none; border-color: #1677ff; }
+    .form-textarea::placeholder { color: #999; }
+    .radio-group { display: flex; gap: 24px; }
+    .radio-label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+    .radio-label input[type="radio"] { width: 16px; height: 16px; cursor: pointer; }
+    .form-actions { display: flex; justify-content: center; gap: 16px; margin-top: 16px; }
     .btn {
-      padding: 8px 24px;
-      border: none;
-      border-radius: 4px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: opacity 0.2s;
+      padding: 8px 24px; border: none; border-radius: 4px; font-size: 14px;
+      font-weight: 500; cursor: pointer; transition: opacity 0.2s;
     }
-
-    .btn:hover {
-      opacity: 0.8;
-    }
-
-    .btn-primary {
-      background-color: #1677ff;
-      color: #ffffff;
-    }
-
-    .btn-secondary {
-      background-color: #f5f5f5;
-      color: #1f1f1f;
-      border: 1px solid #d9d9d9;
-    }
-
+    .btn:hover { opacity: 0.8; }
+    .btn-primary { background: #1677ff; color: #fff; }
+    .btn-secondary { background: #f5f5f5; color: #1f1f1f; border: 1px solid #d9d9d9; }
+    .btn-export { background: #52c41a; color: #fff; }
     .modal-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background-color: rgba(0, 0, 0, 0.5);
-      display: none;
-      justify-content: center;
-      align-items: center;
-      z-index: 1000;
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5); display: none; justify-content: center;
+      align-items: center; z-index: 1000;
     }
-
-    .modal-overlay.show {
-      display: flex;
-    }
-
+    .modal-overlay.show { display: flex; }
     .modal-content {
-      background-color: #ffffff;
-      border-radius: 8px;
-      width: 100%;
-      max-width: 400px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      background: #fff; border-radius: 8px; width: 100%; max-width: 500px;
+      overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     }
-
-    .modal-header {
-      padding: 16px 24px;
-      border-bottom: 1px solid #f0f0f0;
-    }
-
-    .modal-header h2 {
-      font-size: 16px;
-      font-weight: 600;
-      color: #1f1f1f;
-      margin: 0;
-    }
-
-    .modal-body {
-      padding: 24px;
-    }
-
-    .modal-body p {
-      font-size: 14px;
-      color: #1f1f1f;
-      margin-bottom: 12px;
-    }
-
-    .error-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-    }
-
-    .error-list li {
-      font-size: 14px;
-      color: #ff4d4f;
-      line-height: 1.8;
-    }
-
+    .modal-header { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; }
+    .modal-header h2 { font-size: 16px; font-weight: 600; margin: 0; }
+    .modal-body { padding: 24px; }
+    .modal-body p { font-size: 14px; margin-bottom: 12px; }
+    .error-list { list-style: none; padding: 0; }
+    .error-list li { font-size: 14px; color: #ff4d4f; line-height: 1.8; }
     .modal-footer {
-      padding: 16px 24px;
-      border-top: 1px solid #f0f0f0;
-      display: flex;
-      justify-content: flex-end;
+      padding: 16px 24px; border-top: 1px solid #f0f0f0;
+      display: flex; justify-content: flex-end; gap: 8px;
     }
-
     .modal-button {
-      padding: 8px 24px;
-      background-color: #1677ff;
-      color: #ffffff;
-      border: none;
-      border-radius: 4px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: opacity 0.2s;
+      padding: 8px 24px; background: #1677ff; color: #fff; border: none;
+      border-radius: 4px; font-size: 14px; font-weight: 500; cursor: pointer;
     }
+    .modal-button:hover { opacity: 0.8; }
 
-    .modal-button:hover {
-      opacity: 0.8;
+    /* Records section */
+    .records-section { margin-top: 8px; }
+    .records-header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
     }
+    .records-header h3 { font-size: 18px; font-weight: 600; }
+    .records-actions { display: flex; gap: 8px; }
+    .record-item {
+      background: #fafafa; border: 1px solid #f0f0f0; border-radius: 6px;
+      padding: 16px; margin-bottom: 12px;
+    }
+    .record-item .record-time { font-size: 12px; color: #999; margin-bottom: 8px; }
+    .record-item .record-row {
+      display: flex; padding: 4px 0; font-size: 13px;
+    }
+    .record-item .record-label { color: #666; min-width: 120px; flex-shrink: 0; }
+    .record-item .record-value { color: #1f1f1f; }
+    .record-delete {
+      color: #ff4d4f; cursor: pointer; font-size: 12px;
+      background: none; border: none; margin-top: 8px;
+    }
+    .record-delete:hover { text-decoration: underline; }
+    .no-records { text-align: center; color: #999; padding: 32px 0; }
   </style>
 </head>
 <body>
-  <div class="form-container">
+  <div class="app-container">
     <div class="form-card">
       <div class="form-title-section">
         <h1 class="main-title">经营报表需求提交平台</h1>
         <p class="subtitle">请填写经营报表相关需求信息，带 * 的字段为必填项</p>
       </div>
-
       <form class="requirement-form" onsubmit="handleSubmit(event)">
         <div class="form-item">
-          <label class="form-label">
-            是否新增报表 <span class="required">*</span>
-          </label>
+          <label class="form-label">是否新增报表 <span class="required">*</span></label>
           <div class="radio-group">
-            <label class="radio-label">
-              <input type="radio" name="isNewReport" value="是">
-              <span>是</span>
-            </label>
-            <label class="radio-label">
-              <input type="radio" name="isNewReport" value="否">
-              <span>否</span>
-            </label>
+            <label class="radio-label"><input type="radio" name="isNewReport" value="是"><span>是</span></label>
+            <label class="radio-label"><input type="radio" name="isNewReport" value="否"><span>否</span></label>
           </div>
         </div>
-
         <div class="form-item">
-          <label class="form-label">
-            报表名称 <span class="required">*</span>
-          </label>
+          <label class="form-label">报表名称 <span class="required">*</span></label>
           <input type="text" class="form-input" id="reportName" placeholder="请输入报表名称">
         </div>
-
         <div class="form-item">
-          <label class="form-label">
-            是否新增字段 <span class="required">*</span>
-          </label>
+          <label class="form-label">是否新增字段 <span class="required">*</span></label>
           <div class="radio-group">
-            <label class="radio-label">
-              <input type="radio" name="isNewField" value="是">
-              <span>是</span>
-            </label>
-            <label class="radio-label">
-              <input type="radio" name="isNewField" value="否">
-              <span>否</span>
-            </label>
+            <label class="radio-label"><input type="radio" name="isNewField" value="是"><span>是</span></label>
+            <label class="radio-label"><input type="radio" name="isNewField" value="否"><span>否</span></label>
           </div>
         </div>
-
         <div class="form-item">
-          <label class="form-label">
-            字段名称 <span class="required">*</span>
-          </label>
+          <label class="form-label">字段名称 <span class="required">*</span></label>
           <input type="text" class="form-input" id="fieldName" placeholder="请输入字段名称">
         </div>
-
         <div class="form-item">
-          <label class="form-label">
-            字段的取数逻辑 <span class="required">*</span>
-          </label>
+          <label class="form-label">字段的取数逻辑 <span class="required">*</span></label>
           <textarea class="form-textarea" id="fieldLogic" placeholder="请描述字段的取数逻辑，例如数据来源、计算公式、统计口径、筛选条件等"></textarea>
         </div>
-
         <div class="form-actions">
           <button type="submit" class="btn btn-primary">提交需求</button>
           <button type="button" class="btn btn-secondary" onclick="handleReset()">重置</button>
         </div>
       </form>
     </div>
+
+    <div class="form-card records-section">
+      <div class="records-header">
+        <h3>已提交记录</h3>
+        <div class="records-actions">
+          <button class="btn btn-export" onclick="exportRecords()">导出全部</button>
+          <button class="btn btn-secondary" onclick="clearAllRecords()">清空</button>
+        </div>
+      </div>
+      <div id="recordsList"></div>
+    </div>
   </div>
 
   <div class="modal-overlay" id="errorModal">
     <div class="modal-content">
-      <div class="modal-header">
-        <h2>提交失败</h2>
-      </div>
+      <div class="modal-header"><h2>提交失败</h2></div>
       <div class="modal-body">
         <p>请完善以下必填信息：</p>
         <ul class="error-list" id="errorList"></ul>
       </div>
-      <div class="modal-footer">
-        <button class="modal-button" onclick="closeErrorModal()">知道了</button>
-      </div>
+      <div class="modal-footer"><button class="modal-button" onclick="closeErrorModal()">知道了</button></div>
     </div>
   </div>
 
   <div class="modal-overlay" id="successModal">
     <div class="modal-content">
-      <div class="modal-header">
-        <h2>提交成功</h2>
-      </div>
-      <div class="modal-body">
-        <p>需求提交成功</p>
-      </div>
+      <div class="modal-header"><h2>提交成功</h2></div>
+      <div class="modal-body"><p>需求提交成功</p></div>
       <div class="modal-footer">
+        <button class="btn btn-secondary" style="margin-right:8px" onclick="exportLastRecord()">导出记录</button>
         <button class="modal-button" onclick="closeSuccessModal()">确定</button>
       </div>
     </div>
   </div>
 
   <script>
+    const STORAGE_KEY = 'report_requirements';
+
+    function getRecords() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+      catch { return []; }
+    }
+
+    function saveRecords(records) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
     function validateForm() {
       const errors = [];
-      
       const isNewReport = document.querySelector('input[name="isNewReport"]:checked')?.value || '';
       const reportName = document.getElementById('reportName').value;
       const isNewField = document.querySelector('input[name="isNewField"]:checked')?.value || '';
       const fieldName = document.getElementById('fieldName').value;
       const fieldLogic = document.getElementById('fieldLogic').value;
-
-      if (!isNewReport) {
-        errors.push('是否新增报表不能为空');
-      }
-
-      if (!reportName.trim()) {
-        errors.push('报表名称不能为空');
-      }
-
-      if (!isNewField) {
-        errors.push('是否新增字段不能为空');
-      }
-
-      if (!fieldName.trim()) {
-        errors.push('字段名称不能为空');
-      }
-
-      if (!fieldLogic.trim()) {
-        errors.push('字段的取数逻辑不能为空');
-      }
-
+      if (!isNewReport) errors.push('是否新增报表不能为空');
+      if (!reportName.trim()) errors.push('报表名称不能为空');
+      if (!isNewField) errors.push('是否新增字段不能为空');
+      if (!fieldName.trim()) errors.push('字段名称不能为空');
+      if (!fieldLogic.trim()) errors.push('字段的取数逻辑不能为空');
       return errors;
     }
 
     function handleSubmit(event) {
       event.preventDefault();
-      
       const errors = validateForm();
-      
-      if (errors.length > 0) {
-        showErrorModal(errors);
-      } else {
-        showSuccessModal();
-      }
+      if (errors.length > 0) { showErrorModal(errors); return; }
+
+      const record = {
+        id: Date.now(),
+        time: new Date().toLocaleString('zh-CN'),
+        isNewReport: document.querySelector('input[name="isNewReport"]:checked').value,
+        reportName: document.getElementById('reportName').value.trim(),
+        isNewField: document.querySelector('input[name="isNewField"]:checked').value,
+        fieldName: document.getElementById('fieldName').value.trim(),
+        fieldLogic: document.getElementById('fieldLogic').value.trim()
+      };
+
+      const records = getRecords();
+      records.push(record);
+      saveRecords(records);
+
+      renderRecords();
+      showSuccessModal();
     }
 
     function handleReset() {
-      document.querySelector('input[name="isNewReport"]:checked')?.checked = false;
+      document.querySelector('input[name="isNewReport"]:checked') && (document.querySelector('input[name="isNewReport"]:checked').checked = false);
       document.getElementById('reportName').value = '';
-      document.querySelector('input[name="isNewField"]:checked')?.checked = false;
+      document.querySelector('input[name="isNewField"]:checked') && (document.querySelector('input[name="isNewField"]:checked').checked = false);
       document.getElementById('fieldName').value = '';
       document.getElementById('fieldLogic').value = '';
-      
       closeErrorModal();
       closeSuccessModal();
     }
 
     function showErrorModal(errors) {
-      const errorList = document.getElementById('errorList');
-      errorList.innerHTML = '';
-      
-      errors.forEach(error => {
-        const li = document.createElement('li');
-        li.textContent = `- ${error}`;
-        errorList.appendChild(li);
-      });
-      
+      document.getElementById('errorList').innerHTML = errors.map(e => `<li>- ${e}</li>`).join('');
       document.getElementById('errorModal').classList.add('show');
     }
+    function closeErrorModal() { document.getElementById('errorModal').classList.remove('show'); }
+    function showSuccessModal() { document.getElementById('successModal').classList.add('show'); }
+    function closeSuccessModal() { document.getElementById('successModal').classList.remove('show'); }
 
-    function closeErrorModal() {
-      document.getElementById('errorModal').classList.remove('show');
+    function deleteRecord(id) {
+      let records = getRecords().filter(r => r.id !== id);
+      saveRecords(records);
+      renderRecords();
     }
 
-    function showSuccessModal() {
-      document.getElementById('successModal').classList.add('show');
+    function clearAllRecords() {
+      if (confirm('确定清空所有记录吗？')) {
+        localStorage.removeItem(STORAGE_KEY);
+        renderRecords();
+      }
     }
 
-    function closeSuccessModal() {
-      document.getElementById('successModal').classList.remove('show');
+    function renderRecords() {
+      const container = document.getElementById('recordsList');
+      const records = getRecords().reverse();
+      if (records.length === 0) {
+        container.innerHTML = '<div class="no-records">暂无提交记录</div>';
+        return;
+      }
+      container.innerHTML = records.map(r => `
+        <div class="record-item">
+          <div class="record-time">提交时间：${r.time}</div>
+          <div class="record-row"><span class="record-label">是否新增报表：</span><span class="record-value">${r.isNewReport}</span></div>
+          <div class="record-row"><span class="record-label">报表名称：</span><span class="record-value">${r.reportName}</span></div>
+          <div class="record-row"><span class="record-label">是否新增字段：</span><span class="record-value">${r.isNewField}</span></div>
+          <div class="record-row"><span class="record-label">字段名称：</span><span class="record-value">${r.fieldName}</span></div>
+          <div class="record-row"><span class="record-label">取数逻辑：</span><span class="record-value">${r.fieldLogic}</span></div>
+          <button class="record-delete" onclick="deleteRecord(${r.id})">删除此条</button>
+        </div>
+      `).join('');
     }
+
+    function exportRecords() {
+      const records = getRecords();
+      if (records.length === 0) { alert('暂无记录可导出'); return; }
+      downloadAsJSON(records, '经营报表需求记录_' + new Date().toLocaleDateString('zh-CN') + '.json');
+    }
+
+    function exportLastRecord() {
+      const records = getRecords();
+      if (records.length === 0) return;
+      const last = [records[records.length - 1]];
+      downloadAsJSON(last, '经营报表需求记录_最新.json');
+    }
+
+    function downloadAsJSON(data, filename) {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    renderRecords();
   </script>
 </body>
 </html>
