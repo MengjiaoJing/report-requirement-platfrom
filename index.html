@@ -1,13 +1,426 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>经营报表需求提交平台</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>经营报表需求提交平台</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #1f1f1f;
+      background-color: #f5f7fa;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .form-container {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .form-card {
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-title-section {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .main-title {
+      font-size: 24px;
+      font-weight: 600;
+      color: #1f1f1f;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #666666;
+    }
+
+    .requirement-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #1f1f1f;
+    }
+
+    .required {
+      color: #ff4d4f;
+    }
+
+    .form-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid #d9d9d9;
+      border-radius: 4px;
+      font-size: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #1677ff;
+    }
+
+    .form-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d9d9d9;
+      border-radius: 4px;
+      font-size: 14px;
+      resize: vertical;
+      transition: border-color 0.2s;
+      min-height: 100px;
+    }
+
+    .form-textarea:focus {
+      outline: none;
+      border-color: #1677ff;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 24px;
+    }
+
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #1f1f1f;
+    }
+
+    .radio-label input[type="radio"] {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      padding: 8px 24px;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover {
+      opacity: 0.8;
+    }
+
+    .btn-primary {
+      background-color: #1677ff;
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background-color: #f5f5f5;
+      color: #1f1f1f;
+      border: 1px solid #d9d9d9;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-content {
+      background-color: #ffffff;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 400px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .modal-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .modal-header h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1f1f1f;
+      margin: 0;
+    }
+
+    .modal-body {
+      padding: 24px;
+    }
+
+    .modal-body p {
+      font-size: 14px;
+      color: #1f1f1f;
+      margin-bottom: 12px;
+    }
+
+    .error-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .error-list li {
+      font-size: 14px;
+      color: #ff4d4f;
+      line-height: 1.8;
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid #f0f0f0;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .modal-button {
+      padding: 8px 24px;
+      background-color: #1677ff;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .modal-button:hover {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <div class="form-card">
+      <div class="form-title-section">
+        <h1 class="main-title">经营报表需求提交平台</h1>
+        <p class="subtitle">请填写经营报表相关需求信息，带 * 的字段为必填项</p>
+      </div>
+
+      <form class="requirement-form" onsubmit="handleSubmit(event)">
+        <div class="form-item">
+          <label class="form-label">
+            是否新增报表 <span class="required">*</span>
+          </label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="isNewReport" value="是">
+              <span>是</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="isNewReport" value="否">
+              <span>否</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <label class="form-label">
+            报表名称 <span class="required">*</span>
+          </label>
+          <input type="text" class="form-input" id="reportName" placeholder="请输入报表名称">
+        </div>
+
+        <div class="form-item">
+          <label class="form-label">
+            是否新增字段 <span class="required">*</span>
+          </label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="isNewField" value="是">
+              <span>是</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="isNewField" value="否">
+              <span>否</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <label class="form-label">
+            字段名称 <span class="required">*</span>
+          </label>
+          <input type="text" class="form-input" id="fieldName" placeholder="请输入字段名称">
+        </div>
+
+        <div class="form-item">
+          <label class="form-label">
+            字段的取数逻辑 <span class="required">*</span>
+          </label>
+          <textarea class="form-textarea" id="fieldLogic" placeholder="请描述字段的取数逻辑，例如数据来源、计算公式、统计口径、筛选条件等"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">提交需求</button>
+          <button type="button" class="btn btn-secondary" onclick="handleReset()">重置</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="errorModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>提交失败</h2>
+      </div>
+      <div class="modal-body">
+        <p>请完善以下必填信息：</p>
+        <ul class="error-list" id="errorList"></ul>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-button" onclick="closeErrorModal()">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="successModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>提交成功</h2>
+      </div>
+      <div class="modal-body">
+        <p>需求提交成功</p>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-button" onclick="closeSuccessModal()">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function validateForm() {
+      const errors = [];
+      
+      const isNewReport = document.querySelector('input[name="isNewReport"]:checked')?.value || '';
+      const reportName = document.getElementById('reportName').value;
+      const isNewField = document.querySelector('input[name="isNewField"]:checked')?.value || '';
+      const fieldName = document.getElementById('fieldName').value;
+      const fieldLogic = document.getElementById('fieldLogic').value;
+
+      if (!isNewReport) {
+        errors.push('是否新增报表不能为空');
+      }
+
+      if (!reportName.trim()) {
+        errors.push('报表名称不能为空');
+      }
+
+      if (!isNewField) {
+        errors.push('是否新增字段不能为空');
+      }
+
+      if (!fieldName.trim()) {
+        errors.push('字段名称不能为空');
+      }
+
+      if (!fieldLogic.trim()) {
+        errors.push('字段的取数逻辑不能为空');
+      }
+
+      return errors;
+    }
+
+    function handleSubmit(event) {
+      event.preventDefault();
+      
+      const errors = validateForm();
+      
+      if (errors.length > 0) {
+        showErrorModal(errors);
+      } else {
+        showSuccessModal();
+      }
+    }
+
+    function handleReset() {
+      document.querySelector('input[name="isNewReport"]:checked')?.checked = false;
+      document.getElementById('reportName').value = '';
+      document.querySelector('input[name="isNewField"]:checked')?.checked = false;
+      document.getElementById('fieldName').value = '';
+      document.getElementById('fieldLogic').value = '';
+      
+      closeErrorModal();
+      closeSuccessModal();
+    }
+
+    function showErrorModal(errors) {
+      const errorList = document.getElementById('errorList');
+      errorList.innerHTML = '';
+      
+      errors.forEach(error => {
+        const li = document.createElement('li');
+        li.textContent = `- ${error}`;
+        errorList.appendChild(li);
+      });
+      
+      document.getElementById('errorModal').classList.add('show');
+    }
+
+    function closeErrorModal() {
+      document.getElementById('errorModal').classList.remove('show');
+    }
+
+    function showSuccessModal() {
+      document.getElementById('successModal').classList.add('show');
+    }
+
+    function closeSuccessModal() {
+      document.getElementById('successModal').classList.remove('show');
+    }
+  </script>
+</body>
 </html>
