@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(where node *)",
+      "Bash(where pnpm *)",
+      "Bash(where yarn *)",
+      "Bash(where bun *)",
+      "Bash(start \"/c/Users/SURFACE/Documents/trae_projects/Susanna Test/dist/index.html\")"
+    ]
+  }
+}
